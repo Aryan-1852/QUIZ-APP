@@ -8,7 +8,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import "./App.css";
-import Login from "./Login";
+import Login from "./login";
 import Register from "./Register";
 import MyResults from "./MyResults";
 
@@ -35,7 +35,7 @@ interface QuizProps {
   onLogout: () => void;
 }
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://quiz-app-ffxp.onrender.com";
 
 function App() {
   const [token, setToken] = useState(
@@ -45,7 +45,7 @@ function App() {
   const [user, setUser] = useState<User | null>(() => {
     try {
       const savedUser = sessionStorage.getItem("quizUser");
-      return savedUser ? JSON.parse(savedUser) as User : null;
+      return savedUser ? (JSON.parse(savedUser) as User) : null;
     } catch {
       return null;
     }
@@ -227,19 +227,14 @@ function Quiz({ token, user, onLogout }: QuizProps) {
   }, [timeLeft, loading, result, questions.length, submitQuiz]);
 
   const restartQuiz = () => {
-    setAnswers({});
-    setCurrent(0);
-    setResult(null);
-    setTimeLeft(120);
-    setError("");
-
-    // Reload the questions and start a fresh attempt.
     window.location.reload();
   };
 
   const progress =
     questions.length > 0
-      ? Math.round((Object.keys(answers).length / questions.length) * 100)
+      ? Math.round(
+          (Object.keys(answers).length / questions.length) * 100
+        )
       : 0;
 
   const formatTime = (seconds: number) => {
@@ -322,7 +317,7 @@ function Quiz({ token, user, onLogout }: QuizProps) {
           </div>
 
           <p>
-            Answered {Object.keys(answers).length} of {questions.length}
+            Answered {Object.keys(answers).length} of {questions.length}{" "}
             questions
           </p>
 
@@ -331,14 +326,13 @@ function Quiz({ token, user, onLogout }: QuizProps) {
 
             <div className="options-list">
               {questions[current].options.map((option, index) => (
-                <label
-                  key={index}
-                  className="option-item"
-                >
+                <label key={index} className="option-item">
                   <input
                     type="radio"
                     name={`question-${questions[current].id}`}
-                    checked={answers[questions[current].id] === index}
+                    checked={
+                      answers[questions[current].id] === index
+                    }
                     onChange={() =>
                       setAnswers((previous) => ({
                         ...previous,
@@ -355,7 +349,9 @@ function Quiz({ token, user, onLogout }: QuizProps) {
 
           <div className="quiz-controls">
             <button
-              onClick={() => setCurrent((previous) => previous - 1)}
+              onClick={() =>
+                setCurrent((previous) => previous - 1)
+              }
               disabled={current === 0 || submitting}
             >
               Previous
@@ -363,7 +359,9 @@ function Quiz({ token, user, onLogout }: QuizProps) {
 
             {current < questions.length - 1 ? (
               <button
-                onClick={() => setCurrent((previous) => previous + 1)}
+                onClick={() =>
+                  setCurrent((previous) => previous + 1)
+                }
                 disabled={submitting}
               >
                 Next
@@ -405,9 +403,7 @@ function Quiz({ token, user, onLogout }: QuizProps) {
               View My Results
             </button>
 
-            <button onClick={restartQuiz}>
-              Try Again
-            </button>
+            <button onClick={restartQuiz}>Try Again</button>
           </div>
         </section>
       )}
