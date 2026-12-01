@@ -1,7 +1,7 @@
+
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./Auth.css";
-import Login from "./Login";
 
 interface LoginProps {
   onLogin: (token: string, user: { name: string; email: string }) => void;
@@ -27,16 +27,19 @@ export default function Login({ onLogin }: LoginProps) {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email.trim().toLowerCase(),
-          password,
-        }),
-      });
+      const response = await fetch(
+        "https://quiz-app-ffxp.onrender.com/api/auth/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: email.trim().toLowerCase(),
+            password,
+          }),
+        }
+      );
 
       const data = await response.json();
 
@@ -178,9 +181,7 @@ export default function Login({ onLogin }: LoginProps) {
               disabled={loading}
             >
               {loading ? "Signing in..." : "Sign in"}
-              {!loading && (
-                <span aria-hidden="true">→</span>
-              )}
+              {!loading && <span aria-hidden="true">→</span>}
             </button>
           </form>
 
