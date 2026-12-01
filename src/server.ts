@@ -1,3 +1,4 @@
+
 import dns from "node:dns";
 
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
@@ -24,6 +25,25 @@ if (!JWT_SECRET) {
 
 app.use(cors());
 app.use(express.json());
+
+// HOME ROUTE
+app.get("/", (_req: Request, res: Response) => {
+  res.status(200).json({
+    success: true,
+    message: "QUIZ APP BACKEND IS RUNNING SUCCESSFULLY!",
+    status: "Active",
+  });
+});
+
+// Health check
+app.get("/health", (_req: Request, res: Response) => {
+  res.status(200).json({
+    success: true,
+    server: "Running",
+    database:
+      mongoose.connection.readyState === 1 ? "Connected" : "Disconnected",
+  });
+});
 
 interface AuthRequest extends Request {
   userId?: string;
